@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pengaturan PausePay — profil, preferensi, dan data." />
+  <title>Pengaturan — PausePay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="cangkang">
+    <!-- Sidebar desktop -->
+    <aside class="sisi">
+      <div class="merek">
+        <span id="maskot-sisi"></span>
+        <div>
+          <p class="nama">PausePay</p>
+          <p class="slogan">jeda sebelum bayar</p>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="dashboard.html" data-nav="dashboard.html"><span class="ikon" id="ikon-nav-dashboard"></span> Dashboard</a>
+        <a href="vault.html" data-nav="vault.html"><span class="ikon" id="ikon-nav-vault"></span> Vault</a>
+        <a href="paylater.html" data-nav="paylater.html"><span class="ikon" id="ikon-nav-paylater"></span> PayLater</a>
+        <a href="rewards.html" data-nav="rewards.html"><span class="ikon" id="ikon-nav-rewards"></span> Reward</a>
+        <a href="settings.html" data-nav="settings.html"><span class="ikon" id="ikon-nav-settings"></span> Pengaturan</a>
+      </nav>
+      <div class="kartu-maskot">
+        <span id="maskot-pesan"></span>
+        <p id="teks-pesan"></p>
+      </div>
+    </aside>
+
+    <!-- Konten -->
+    <div class="konten">
+      <header class="kepala-mobile">
+        <div class="merek">
+          <span id="maskot-kepala"></span>
+          <p class="nama">PausePay</p>
+        </div>
+        <p class="poin tnum" id="poin-kepala"></p>
+      </header>
+
+      <main class="utama">
+        <div class="wadah wadah-sempit">
+          <div class="kepala-halaman">
+            <p class="eyebrow">Pengaturan</p>
+            <h1>Profil &amp; preferensi</h1>
+            <p>Sesuaikan data dirimu. Semua tersimpan hanya di perangkat ini.</p>
+          </div>
+
+          <!-- Data keuangan -->
+          <div class="kartu">
+            <h2 class="judul-kartu">Data keuangan</h2>
+            <div class="grid grid-2" style="margin-top: 1rem;">
+              <div class="medan">
+                <label for="nama">Nama panggilan</label>
+                <input id="nama" type="text" />
+              </div>
+              <div class="medan">
+                <label for="penghasilan-jam">Penghasilan per jam (Rp)</label>
+                <input id="penghasilan-jam" type="text" inputmode="numeric" />
+                <p class="petunjuk">Dipakai untuk konversi jam kerja</p>
+              </div>
+              <div class="medan">
+                <label for="saldo">Saldo (Rp)</label>
+                <input id="saldo" type="text" inputmode="numeric" />
+              </div>
+              <div class="medan">
+                <label for="disisihkan">Dana disisihkan (Rp)</label>
+                <input id="disisihkan" type="text" inputmode="numeric" />
+              </div>
+              <div class="medan">
+                <label for="limit">Total limit PayLater (Rp)</label>
+                <input id="limit" type="text" inputmode="numeric" />
+              </div>
+            </div>
+            <div class="baris-aksi" style="margin-top: 1rem;">
+              <button class="tombol tombol-utama" id="tombol-simpan" type="button">Simpan perubahan</button>
+              <span class="pesan-tersimpan" id="pesan-tersimpan" hidden></span>
+            </div>
+          </div>
+
+          <!-- Aksesibilitas -->
+          <div class="kartu" style="margin-top: 1.25rem;">
+            <h2 class="judul-kartu">Aksesibilitas</h2>
+            <label class="baris-saklar">
+              <span>
+                <span class="judul-saklar">Kurangi animasi</span>
+                <span class="deskripsi-saklar">Matikan animasi timer, maskot, dan transisi.</span>
+              </span>
+              <button class="saklar" id="saklar-animasi" type="button" role="switch" aria-checked="false">
+                <span class="kenop"></span>
+              </button>
+            </label>
+          </div>
+
+          <!-- Data -->
+          <div class="kartu" style="margin-top: 1.25rem;">
+            <h2 class="judul-kartu">Data</h2>
+            <p class="ringkasan-data" id="ringkasan-data"></p>
+            <div class="baris-tombol">
+              <button class="tombol tombol-sekunder" id="tombol-contoh" type="button">Muat data contoh (Nadia)</button>
+              <button class="tombol tombol-bahaya" id="tombol-reset" type="button">Reset semua data</button>
+            </div>
+            <p class="catatan-animasi" id="catatan-animasi" hidden>
+              <span class="lencana lencana-aman">Aktif</span> Animasi sedang diminimalkan.
+            </p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Navigasi bawah mobile -->
+  <nav class="nav-bawah" aria-label="Navigasi utama">
+    <div class="dalam">
+      <a href="dashboard.html" data-nav="dashboard.html"><span class="ikon" id="ikon-bawah-dashboard"></span> Dashboard</a>
+      <a href="vault.html" data-nav="vault.html"><span class="ikon" id="ikon-bawah-vault"></span> Vault</a>
+      <a href="paylater.html" data-nav="paylater.html"><span class="ikon" id="ikon-bawah-paylater"></span> PayLater</a>
+      <a href="rewards.html" data-nav="rewards.html"><span class="ikon" id="ikon-bawah-rewards"></span> Reward</a>
+      <a href="settings.html" data-nav="settings.html"><span class="ikon" id="ikon-bawah-settings"></span> Pengaturan</a>
+    </div>
+  </nav>
+
+  <script src="js/app.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

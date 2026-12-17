@@ -1,22 +1,189 @@
 <!doctype html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="PausePay — jeda sebelum bayar. Rem darurat belanja impulsif dan pengontrol PayLater untuk Gen Z Indonesia."
-    />
-    <title>PausePay — Jeda Sebelum Bayar</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PausePay — jeda sebelum bayar. Rem darurat belanja impulsif dan pengontrol PayLater untuk Gen Z Indonesia." />
+  <title>PausePay — Jeda Sebelum Bayar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="wadah dalam">
+      <div class="merek">
+        <span id="maskot-navbar"></span>
+        <div>
+          <p class="nama">PausePay</p>
+          <p class="slogan">jeda sebelum bayar</p>
+        </div>
+      </div>
+      <a id="tombol-cta-nav" class="tombol tombol-utama" href="onboarding.html">
+        Coba sekarang <span id="ikon-cta-nav"></span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wadah wadah-lebar">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-teks">
+        <p class="lencana lencana-aman">
+          <span id="ikon-hero"></span> Rem darurat belanja impulsif
+        </p>
+        <h1>Jeda dulu,<br /><span class="warna-koral">baru bayar.</span></h1>
+        <p class="lead">
+          PausePay nggak melarang kamu belanja. Kami cuma kasih ruang 15 menit biar keputusan
+          diambil dengan sadar — bukan karena FOMO.
+        </p>
+        <div class="aksi-hero">
+          <a id="tombol-cta-hero" class="tombol tombol-utama tombol-besar" href="onboarding.html">
+            Coba sekarang <span id="ikon-cta-hero"></span>
+          </a>
+          <a class="tombol tombol-hantu tombol-besar" href="#cara-kerja">Lihat cara kerja</a>
+        </div>
+        <p class="teks-kecil">Tanpa akun · data tersimpan di perangkatmu · 100% simulasi</p>
+      </div>
+      <div class="hero-maskot">
+        <div class="animasi-apung" id="maskot-hero"></div>
+      </div>
+    </section>
+
+    <!-- Masalah -->
+    <section class="bagian">
+      <h2 class="judul-bagian">Kenapa kita butuh jeda?</h2>
+      <p class="subjudul-bagian">Belanja sekarang gampang banget — tapi itu justru masalahnya.</p>
+      <div class="grid grid-3">
+        <div class="kartu teks-tengah">
+          <span class="emoji-besar">🫨</span>
+          <h3>FOMO &amp; diskon</h3>
+          <p>Flash sale, promo tanggal kembar, dan konten medsos bikin kita beli tanpa mikir.</p>
+        </div>
+        <div class="kartu teks-tengah">
+          <span class="emoji-besar">😶‍🌫️</span>
+          <h3>PayLater terasa ringan</h3>
+          <p>Bayar nanti bikin “sakit bayarnya” hilang — sampai tagihan menumpuk.</p>
+        </div>
+        <div class="kartu teks-tengah">
+          <span class="emoji-besar">😵‍💫</span>
+          <h3>Tagihan tersebar</h3>
+          <p>Banyak platform, banyak tanggal jatuh tempo, mudah lupa, kena denda.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cara kerja -->
+    <section class="bagian" id="cara-kerja">
+      <h2 class="judul-bagian">Cara kerjanya</h2>
+      <p class="subjudul-bagian">Empat langkah simpel sebelum kamu checkout.</p>
+      <ol class="langkah">
+        <li class="kartu">
+          <p class="nomor">01</p>
+          <h3>Kamu tergoda beli</h3>
+          <p>Lihat barang diskon, langsung pengen checkout.</p>
+        </li>
+        <li class="kartu">
+          <p class="nomor">02</p>
+          <h3>Masuk ke Vault</h3>
+          <p>Tulis barang + harganya. Lihat setara berapa jam kerjamu.</p>
+        </li>
+        <li class="kartu">
+          <p class="nomor">03</p>
+          <h3>Jeda 15 menit</h3>
+          <p>Timer berjalan menenangkan, maskot nemenin. Tombol beli belum aktif.</p>
+        </li>
+        <li class="kartu">
+          <p class="nomor">04</p>
+          <h3>Putuskan dengan sadar</h3>
+          <p>Batal (dapat poin), simpan ke wishlist, atau tetap beli tanpa rasa bersalah.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Empat modul -->
+    <section class="bagian">
+      <h2 class="judul-bagian">Empat modul, satu tujuan</h2>
+      <p class="subjudul-bagian">Semuanya saling terhubung: setiap keputusan kecil memperbarui kondisimu.</p>
+      <div class="grid grid-2 modul">
+        <a class="modul-item kartu-koral" href="vault.html">
+          <div class="modul-kepala">
+            <span class="emoji-besar">⏸️</span>
+            <h3>Cooling-Off Vault</h3>
+            <span class="modul-panah"><span id="ikon-modul1"></span></span>
+          </div>
+          <p>Jeda 15 menit sebelum checkout. Harga diubah jadi jam kerja biar nilainya terasa.</p>
+        </a>
+        <a class="modul-item kartu-teal" href="dashboard.html">
+          <div class="modul-kepala">
+            <span class="emoji-besar">🏠</span>
+            <h3>Dashboard Utama</h3>
+            <span class="modul-panah"><span id="ikon-modul2"></span></span>
+          </div>
+          <p>Saldo aman, sisa limit, grafik emosi belanja, dan maskot yang paham kondisi dompetmu.</p>
+        </a>
+        <a class="modul-item kartu-grape" href="paylater.html">
+          <div class="modul-kepala">
+            <span class="emoji-besar">📅</span>
+            <h3>PayLater Hub</h3>
+            <span class="modul-panah"><span id="ikon-modul3"></span></span>
+          </div>
+          <p>Rekap tagihan lintas platform, kalender jatuh tempo, dan pengingat H-7 hingga lewat tempo.</p>
+        </a>
+        <a class="modul-item kartu-honey" href="rewards.html">
+          <div class="modul-kepala">
+            <span class="emoji-besar">🏆</span>
+            <h3>Habit &amp; Reward</h3>
+            <span class="modul-panah"><span id="ikon-modul4"></span></span>
+          </div>
+          <p>Rayakan setiap berhasil menahan diri dengan poin hemat dan voucer investasi mini.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- CTA akhir -->
+    <section class="bagian">
+      <div class="cta-akhir">
+        <span id="maskot-cta"></span>
+        <h2>Siap kasih dirimu jeda?</h2>
+        <p>Mulai dari satu barang. Kami percaya kamu bisa.</p>
+        <a id="tombol-cta-akhir" class="tombol tombol-koral tombol-besar" href="onboarding.html">
+          Coba sekarang <span id="ikon-cta-akhir"></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>PausePay · prototipe UI/UX · data simulasi &amp; tersimpan lokal · bukan penasihat keuangan.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Sesuaikan tombol CTA: kalau sudah onboarding, arahkan ke dashboard.
+    (function () {
+      var data = muatData();
+      var tujuan = data.onboarded ? "dashboard.html" : "onboarding.html";
+      var panah = ikon("panah", 19);
+      document.getElementById("tombol-cta-nav").setAttribute("href", tujuan);
+      document.getElementById("tombol-cta-hero").setAttribute("href", tujuan);
+      document.getElementById("tombol-cta-akhir").setAttribute("href", tujuan);
+
+      document.getElementById("ikon-cta-nav").innerHTML = ikon("panah", 17);
+      document.getElementById("ikon-cta-hero").innerHTML = ikon("panah", 19);
+      document.getElementById("ikon-cta-akhir").innerHTML = ikon("panah", 19);
+      document.getElementById("ikon-hero").innerHTML = ikon("jam", 15);
+      document.getElementById("ikon-modul1").innerHTML = ikon("panah", 19);
+      document.getElementById("ikon-modul2").innerHTML = ikon("panah", 19);
+      document.getElementById("ikon-modul3").innerHTML = ikon("panah", 19);
+      document.getElementById("ikon-modul4").innerHTML = ikon("panah", 19);
+
+      document.getElementById("maskot-navbar").innerHTML = maskot("senang", 40, "#E8A26D");
+      document.getElementById("maskot-hero").innerHTML = maskot("tenang", 220);
+      document.getElementById("maskot-cta").innerHTML = maskot("senang", 96);
+    })();
+  </script>
+</body>
 </html>

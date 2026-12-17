@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dashboard PausePay — ringkasan kondisi keuanganmu hari ini." />
+  <title>Dashboard — PausePay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="cangkang">
+    <!-- Sidebar desktop -->
+    <aside class="sisi">
+      <div class="merek">
+        <span id="maskot-sisi"></span>
+        <div>
+          <p class="nama">PausePay</p>
+          <p class="slogan">jeda sebelum bayar</p>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="dashboard.html" data-nav="dashboard.html"><span class="ikon" id="ikon-nav-dashboard"></span> Dashboard</a>
+        <a href="vault.html" data-nav="vault.html"><span class="ikon" id="ikon-nav-vault"></span> Vault</a>
+        <a href="paylater.html" data-nav="paylater.html"><span class="ikon" id="ikon-nav-paylater"></span> PayLater</a>
+        <a href="rewards.html" data-nav="rewards.html"><span class="ikon" id="ikon-nav-rewards"></span> Reward</a>
+        <a href="settings.html" data-nav="settings.html"><span class="ikon" id="ikon-nav-settings"></span> Pengaturan</a>
+      </nav>
+      <div class="kartu-maskot">
+        <span id="maskot-pesan"></span>
+        <p id="teks-pesan"></p>
+      </div>
+    </aside>
+
+    <!-- Konten -->
+    <div class="konten">
+      <header class="kepala-mobile">
+        <div class="merek">
+          <span id="maskot-kepala"></span>
+          <p class="nama">PausePay</p>
+        </div>
+        <p class="poin tnum" id="poin-kepala"></p>
+      </header>
+
+      <main class="utama">
+        <div class="wadah wadah-lebar">
+          <!-- Sapa + status -->
+          <div class="kepala-dashboard">
+            <div>
+              <p class="sapa" id="teks-sapa"></p>
+              <h1>Keuanganmu hari ini</h1>
+            </div>
+            <span id="lencana-status"></span>
+          </div>
+
+          <!-- Kartu angka utama -->
+          <div class="grid grid-2" style="margin-top: 1.25rem;">
+            <div class="kartu kartu-teal kartu-angka">
+              <div class="judul">
+                <span style="color: var(--teal-700);">Saldo aman</span>
+                <span aria-hidden="true">🛡️</span>
+              </div>
+              <p class="nilai tnum" id="nilai-saldo-aman"></p>
+              <p class="catatan" id="catatan-saldo-aman"></p>
+            </div>
+            <div class="kartu kartu-grape kartu-angka">
+              <div class="judul">
+                <span style="color: var(--grape-700);">Sisa limit PayLater</span>
+                <span aria-hidden="true">💳</span>
+              </div>
+              <p class="nilai tnum" id="nilai-sisa-limit"></p>
+              <p class="catatan" id="catatan-sisa-limit"></p>
+            </div>
+          </div>
+
+          <!-- Maskot + status -->
+          <div class="kartu kartu-maskot-besar" style="margin-top: 1rem;">
+            <div id="pembungkus-maskot"><span id="maskot-status"></span></div>
+            <div class="teks-maskot">
+              <p class="judul-maskot" id="judul-maskot"></p>
+              <p class="deskripsi-maskot" id="deskripsi-maskot"></p>
+            </div>
+            <a class="tombol tombol-koral tombol-besar" href="vault.html">
+              <span id="ikon-mulai-jeda"></span> Mulai jeda belanja
+            </a>
+          </div>
+
+          <div class="grid grid-2" style="margin-top: 1.5rem;">
+            <!-- Grafik emosi -->
+            <div class="kartu">
+              <div class="kepala-halaman" style="margin-bottom: 1rem;">
+                <h1 style="font-size: 1.125rem;">Emosi pengeluaranmu</h1>
+                <p id="teks-total-pengeluaran"></p>
+              </div>
+              <ul class="daftar" id="daftar-emosi"></ul>
+            </div>
+
+            <!-- Tagihan terdekat -->
+            <div class="kartu">
+              <div class="baris-judul-kartu">
+                <h2>Tagihan terdekat</h2>
+                <a class="tautan" href="paylater.html">Semua →</a>
+              </div>
+              <ul class="daftar" id="daftar-tagihan"></ul>
+            </div>
+          </div>
+
+          <!-- Pintasan cepat -->
+          <div class="grid grid-3" style="margin-top: 1.5rem;">
+            <a class="pintasan kartu-koral" href="vault.html">
+              <span class="emoji-besar">⏸️</span>
+              <span>
+                <strong>Cooling-Off Vault</strong>
+                <small>Jeda 15 menit sebelum checkout.</small>
+              </span>
+            </a>
+            <a class="pintasan kartu-grape" href="paylater.html">
+              <span class="emoji-besar">📅</span>
+              <span>
+                <strong>PayLater Hub</strong>
+                <small>Rekap &amp; kalender jatuh tempo.</small>
+              </span>
+            </a>
+            <a class="pintasan kartu-honey" href="rewards.html">
+              <span class="emoji-besar">🏆</span>
+              <span>
+                <strong>Habit &amp; Reward</strong>
+                <small id="pintasan-poin"></small>
+              </span>
+            </a>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Navigasi bawah mobile -->
+  <nav class="nav-bawah" aria-label="Navigasi utama">
+    <div class="dalam">
+      <a href="dashboard.html" data-nav="dashboard.html"><span class="ikon" id="ikon-bawah-dashboard"></span> Dashboard</a>
+      <a href="vault.html" data-nav="vault.html"><span class="ikon" id="ikon-bawah-vault"></span> Vault</a>
+      <a href="paylater.html" data-nav="paylater.html"><span class="ikon" id="ikon-bawah-paylater"></span> PayLater</a>
+      <a href="rewards.html" data-nav="rewards.html"><span class="ikon" id="ikon-bawah-rewards"></span> Reward</a>
+      <a href="settings.html" data-nav="settings.html"><span class="ikon" id="ikon-bawah-settings"></span> Pengaturan</a>
+    </div>
+  </nav>
+
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      if (!cekOnboarding()) return;
+      var data = muatData();
+      var status = statusKesehatan(data);
+
+      // ---------- Ikon & navigasi ----------
+      var isiIkon = {
+        "ikon-nav-dashboard": ["rumah", 20], "ikon-nav-vault": ["vault", 20],
+        "ikon-nav-paylater": ["kartu", 20], "ikon-nav-rewards": ["hadiah", 20],
+        "ikon-nav-settings": ["setelan", 20],
+        "ikon-bawah-dashboard": ["rumah", 21], "ikon-bawah-vault": ["vault", 21],
+        "ikon-bawah-paylater": ["kartu", 21], "ikon-bawah-rewards": ["hadiah", 21],
+        "ikon-bawah-settings": ["setelan", 21]
+      };
+      Object.keys(isiIkon).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.innerHTML = ikon(isiIkon[id][0], isiIkon[id][1]);
+      });
+      document.getElementById("ikon-mulai-jeda").innerHTML = ikon("jam", 20);
+      tandaiNavAktif();
+      terapkanKurangiAnimasi();
+
+      // ---------- Sapa ----------
+      var sapa = ["Halo", "Hai", "Apa kabar"];
+      var kata = sapa[new Date().getDate() % sapa.length];
+      document.getElementById("teks-sapa").innerHTML =
+        kata + ', <strong>' + (data.nama || "Kamu") + "</strong> 👋";
+
+      // ---------- Lencana status ----------
+      var nada = status === "aman" ? "aman" : status === "waspada" ? "waspada" : "bahaya";
+      document.getElementById("lencana-status").className = "lencana lencana-" + nada;
+      document.getElementById("lencana-status").innerHTML =
+        ikon(status === "aman" ? "cek" : "peringatan", 14) + " " + LABEL_STATUS[status];
+
+      // ---------- Kartu angka ----------
+      var aman = saldoAman(data);
+      var sisa = sisaLimit(data);
+      var elAman = document.getElementById("nilai-saldo-aman");
+      elAman.textContent = formatRupiah(aman);
+      elAman.style.color = aman < 0 ? "var(--coral-600)" : "";
+      document.getElementById("catatan-saldo-aman").textContent =
+        "Saldo " + formatRupiah(data.saldo) + " − disisihkan " + formatRupiah(data.disisihkan) + " − tagihan 30 hari.";
+
+      document.getElementById("nilai-sisa-limit").textContent = formatRupiah(sisa);
+      document.getElementById("catatan-sisa-limit").textContent =
+        "dari total " + formatRupiah(data.limitPaylater) + ".";
+
+      // ---------- Maskot & pesan ----------
+      var mood = moodDariStatus(status);
+      document.getElementById("maskot-status").innerHTML = maskot(mood, 120);
+      if (status === "aman") document.getElementById("pembungkus-maskot").classList.add("animasi-apung");
+      document.getElementById("maskot-sisi").innerHTML = maskot(mood, 40, "#E8A26D");
+      document.getElementById("maskot-kepala").innerHTML = maskot(mood, 34, "#E8A26D");
+      document.getElementById("maskot-pesan").innerHTML = maskot(mood, 44);
+      document.getElementById("poin-kepala").textContent = data.poin + " poin";
+
+      var judul, deskripsi, pesan;
+      if (status === "aman") {
+        judul = "Dompetmu aman terkendali 🎉";
+        deskripsi = "Saldo aman dan sisa limit masih lega. Terus jaga kebiasaan baikmu!";
+        pesan = "Dompetmu aman terkendali. Mantap!";
+      } else if (status === "waspada") {
+        judul = "Sedikit menipis, tapi masih bisa diatur";
+        deskripsi = "Coba cek tagihan terdekat atau tahan dulu barang yang belum perlu.";
+        pesan = "Hmm, hati-hati ya, lagi menipis.";
+      } else {
+        judul = "Yuk, pelan-pelan kita bereskan";
+        deskripsi = "Ada tagihan lewat tempo atau saldo aman minus. Fokus lunasi dulu, ya.";
+        pesan = "Kita perlu benahi dulu, pelan-pelan.";
+      }
+      document.getElementById("judul-maskot").textContent = judul;
+      document.getElementById("deskripsi-maskot").textContent = deskripsi;
+      document.getElementById("teks-pesan").textContent = pesan;
+
+      // ---------- Grafik emosi ----------
+      var total = pengeluaranBulanIni(data.pengeluaran);
+      document.getElementById("teks-total-pengeluaran").textContent =
+        "Bulan ini total " + formatRupiah(total) + ". Nggak apa-apa, ini cuma data.";
+
+      var emojiEmosi = { senang: "😄", bosan: "😐", stres: "😣", fomo: "🫨", "biasa saja": "😌" };
+      var warnaEmosi = { senang: "var(--teal-500)", bosan: "var(--ink-300)", stres: "var(--grape-500)", fomo: "var(--coral-500)", "biasa saja": "var(--honey-500)" };
+      var peta = totalEmosi(data.pengeluaran);
+      var nilaiArr = DAFTAR_EMOSI.map(function (e) { return peta[e] || 0; });
+      var maks = Math.max(1, Math.max.apply(null, nilaiArr));
+
+      var daftarEmosi = document.getElementById("daftar-emosi");
+      if (nilaiArr.every(function (n) { return n === 0; })) {
+        daftarEmosi.innerHTML =
+          '<li class="kotak-kosong">Belum ada pengeluaran tercatat bulan ini. Tenang, itu juga prestasi 😉</li>';
+      } else {
+        daftarEmosi.innerHTML = "";
+        DAFTAR_EMOSI.forEach(function (emosi) {
+          var nilai = peta[emosi] || 0;
+          var persen = nilai > 0 ? (nilai / maks) * 100 : 0;
+          var li = document.createElement("li");
+          li.className = "baris-emosi";
+          li.innerHTML =
+            '<span class="emoji" aria-hidden="true">' + emojiEmosi[emosi] + "</span>" +
+            '<span class="label">' + emosi + "</span>" +
+            '<span class="batang"><span class="isi" style="width:' + (nilai > 0 ? Math.max(6, persen) : 0) + '%;background:' + warnaEmosi[emosi] + ';"></span></span>' +
+            '<span class="nilai tnum">' + (nilai > 0 ? formatRupiah(nilai) : "—") + "</span>";
+          daftarEmosi.appendChild(li);
+        });
+      }
+
+      // ---------- Tagihan terdekat ----------
+      var terdekat = tagihanTerdekat(data.tagihan, 3);
+      var daftarTagihan = document.getElementById("daftar-tagihan");
+      if (terdekat.length === 0) {
+        daftarTagihan.innerHTML =
+          '<li class="kotak-kosong">Tidak ada tagihan belum lunas. Lega banget 😮‍💨</li>';
+      } else {
+        daftarTagihan.innerHTML = "";
+        terdekat.forEach(function (b) {
+          var d = hariKe(b.jatuhTempo);
+          var teks, nada;
+          if (d < 0) { teks = "Lewat " + Math.abs(d) + " hari"; nada = "bahaya"; }
+          else if (d === 0) { teks = "Hari ini!"; nada = "bahaya"; }
+          else if (d <= 3) { teks = d + " hari lagi"; nada = "waspada"; }
+          else { teks = d + " hari lagi"; nada = "netral"; }
+          var li = document.createElement("li");
+          li.className = "baris-tagihan";
+          li.innerHTML =
+            '<div><p class="nama">' + b.platform + '</p><p class="tnum jumlah">' + formatRupiah(b.jumlah) + "</p></div>" +
+            '<span class="lencana' + (nada === "netral" ? "" : " lencana-" + nada) + '">' + teks + "</span>";
+          daftarTagihan.appendChild(li);
+        });
+      }
+
+      // ---------- Pintasan poin ----------
+      document.getElementById("pintasan-poin").textContent = data.poin + " poin hemat terkumpul.";
+    })();
+  </script>
+</body>
+</html>

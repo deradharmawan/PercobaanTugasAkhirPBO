@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Catat pembelian dan label emosi setelah memutuskan membeli." />
+  <title>Catat Pembelian — PausePay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="wadah wadah-sempit" style="padding-top: 2rem; padding-bottom: 3rem;">
+    <div class="kepala-halaman">
+      <p class="eyebrow">Tanpa penghakiman</p>
+      <h1>Oke, kamu membelinya 🙌</h1>
+    </div>
+
+    <div class="kartu animasi-naik" id="kartu-beli">
+      <div class="kepala-beli">
+        <span id="maskot-beli"></span>
+        <div>
+          <p class="nama" id="nama-beli"></p>
+          <p class="harga tnum" id="harga-beli"></p>
+          <p class="deskripsi">Yang penting keputusan ini diambil dengan sadar. Gimana rasanya sekarang?</p>
+        </div>
+      </div>
+
+      <fieldset class="medan-emosi">
+        <legend>Label emosi (boleh apa adanya)</legend>
+        <div class="pilihan-emosi" id="pilihan-emosi"></div>
+      </fieldset>
+
+      <div class="baris-aksi kanan">
+        <a class="tombol tombol-hantu" href="vault.html">Kembali</a>
+        <button class="tombol tombol-koral" id="tombol-simpan" type="button">Simpan pengeluaran</button>
+      </div>
+    </div>
+
+    <div class="kartu teks-tengah" id="kartu-kosong" hidden style="margin-top: 2rem;">
+      <p class="teks-kecil">Tidak ada sesi pembelian yang berjalan.</p>
+      <a class="tombol tombol-utama" href="vault.html" style="margin-top: 1rem;">Kembali ke Vault</a>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      if (!cekOnboarding()) return;
+      var data = muatData();
+
+      // Ambil sesi dari sessionStorage (disiapkan vault.js).
+      var sesi = null;
+      try {
+        var mentah = sessionStorage.getItem("pausepay-beli");
+        if (mentah) sesi = JSON.parse(mentah);
+      } catch (e) { /* abaikan */ }
+
+      var kartuBeli = document.getElementById("kartu-beli");
+      var kartuKosong = document.getElementById("kartu-kosong");
+      var emosiDipilih = null;
+
+      if (!sesi) {
+        kartuBeli.hidden = true;
+        kartuKosong.hidden = false;
+        return;
+      }
+
+      document.getElementById("maskot-beli").innerHTML = maskot("tenang", 64);
+      document.getElementById("nama-beli").textContent = sesi.nama;
+      document.getElementById("harga-beli").textContent = formatRupiah(sesi.harga);
+
+      // Tombol pilihan emosi
+      var pilihan = document.getElementById("pilihan-emosi");
+      DAFTAR_EMOSI.forEach(function (emosi) {
+        var tombol = document.createElement("button");
+        tombol.type = "button";
+        tombol.className = "pilihan";
+        tombol.textContent = emosi;
+        tombol.addEventListener("click", function () {
+          emosiDipilih = emosi;
+          pilihan.querySelectorAll("button").forEach(function (b) {
+            b.classList.toggle("aktif", b === tombol);
+          });
+        });
+        pilihan.appendChild(tombol);
+      });
+
+      document.getElementById("tombol-simpan").addEventListener("click", function () {
+        data.pengeluaran.unshift({
+          id: buatId("e"),
+          nama: sesi.nama,
+          harga: sesi.harga,
+          metode: sesi.metode,
+          emosi: emosiDipilih || "biasa saja",
+          tanggal: todayISO(),
+          setelahJeda: true
+        });
+        simpanData(data);
+        sessionStorage.removeItem("pausepay-beli");
+        window.location.href = "dashboard.html";
+      });
+    })();
+  </script>
+</body>
+</html>

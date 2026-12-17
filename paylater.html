@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PayLater Hub — rekap tagihan lintas platform dan kalender jatuh tempo." />
+  <title>PayLater Hub — PausePay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="cangkang">
+    <!-- Sidebar desktop -->
+    <aside class="sisi">
+      <div class="merek">
+        <span id="maskot-sisi"></span>
+        <div>
+          <p class="nama">PausePay</p>
+          <p class="slogan">jeda sebelum bayar</p>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="dashboard.html" data-nav="dashboard.html"><span class="ikon" id="ikon-nav-dashboard"></span> Dashboard</a>
+        <a href="vault.html" data-nav="vault.html"><span class="ikon" id="ikon-nav-vault"></span> Vault</a>
+        <a href="paylater.html" data-nav="paylater.html"><span class="ikon" id="ikon-nav-paylater"></span> PayLater</a>
+        <a href="rewards.html" data-nav="rewards.html"><span class="ikon" id="ikon-nav-rewards"></span> Reward</a>
+        <a href="settings.html" data-nav="settings.html"><span class="ikon" id="ikon-nav-settings"></span> Pengaturan</a>
+      </nav>
+      <div class="kartu-maskot">
+        <span id="maskot-pesan"></span>
+        <p id="teks-pesan"></p>
+      </div>
+    </aside>
+
+    <!-- Konten -->
+    <div class="konten">
+      <header class="kepala-mobile">
+        <div class="merek">
+          <span id="maskot-kepala"></span>
+          <p class="nama">PausePay</p>
+        </div>
+        <p class="poin tnum" id="poin-kepala"></p>
+      </header>
+
+      <main class="utama">
+        <div class="wadah wadah-lebar">
+          <div class="kepala-halaman">
+            <p class="eyebrow">Modul</p>
+            <h1>PayLater Hub</h1>
+            <p>Rekap tagihan lintas platform, kalender jatuh tempo, dan pengingat — biar nggak kena denda.</p>
+          </div>
+
+          <!-- Pengingat -->
+          <section id="panel-peringatan" hidden>
+            <div class="kartu kartu-peringatan">
+              <span class="ikon-peringatan" id="ikon-peringatan"></span>
+              <div>
+                <h2 id="judul-peringatan"></h2>
+                <ul class="daftar-peringatan" id="daftar-peringatan"></ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Rekap -->
+          <div class="grid grid-3" style="margin-top: 1.25rem;">
+            <div class="kartu kartu-grape">
+              <p style="font-size: 0.875rem; font-weight: 700; color: var(--grape-700);">Total belum lunas</p>
+              <p class="tnum" style="margin-top: 0.25rem; font-size: 1.5rem; font-weight: 800;" id="total-belum-lunas"></p>
+            </div>
+            <div id="rekap-platform"></div>
+          </div>
+
+          <div class="grid-2-kolom">
+            <!-- Daftar tagihan -->
+            <div>
+              <div class="baris-judul-kartu">
+                <h2>Daftar tagihan</h2>
+                <button class="tombol tombol-grape tombol-kecil" id="tombol-tambah" type="button">
+                  <span id="ikon-tambah"></span> Tambah
+                </button>
+              </div>
+
+              <div class="kartu form-tagihan" id="form-tagihan" hidden>
+                <div class="baris-judul-kartu" style="margin-bottom: 0.75rem;">
+                  <h3 id="judul-form">Tambah tagihan</h3>
+                  <button class="tombol-tutup" id="tombol-tutup-form" type="button" aria-label="Tutup form">
+                    <span id="ikon-tutup"></span>
+                  </button>
+                </div>
+                <div class="grid grid-3">
+                  <div class="medan">
+                    <label for="platform">Platform PayLater</label>
+                    <input id="platform" type="text" placeholder="SPayLater, GoPayLater…" />
+                  </div>
+                  <div class="medan">
+                    <label for="nominal">Nominal (Rp)</label>
+                    <input id="nominal" type="text" inputmode="numeric" placeholder="480000" />
+                  </div>
+                  <div class="medan">
+                    <label for="jatuh-tempo">Jatuh tempo</label>
+                    <input id="jatuh-tempo" type="date" />
+                  </div>
+                </div>
+                <p class="galat-form" id="galat-form" hidden></p>
+                <div class="baris-aksi kanan">
+                  <button class="tombol tombol-hantu" id="tombol-batal-form" type="button">Batal</button>
+                  <button class="tombol tombol-grape" id="tombol-simpan-form" type="button">Simpan tagihan</button>
+                </div>
+              </div>
+
+              <ul class="daftar" id="daftar-tagihan" style="margin-top: 0.75rem;"></ul>
+            </div>
+
+            <!-- Kalender -->
+            <div>
+              <h2 style="font-size: 1.125rem; font-weight: 800;">Kalender jatuh tempo</h2>
+              <div class="kartu kalender" id="kalender"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Navigasi bawah mobile -->
+  <nav class="nav-bawah" aria-label="Navigasi utama">
+    <div class="dalam">
+      <a href="dashboard.html" data-nav="dashboard.html"><span class="ikon" id="ikon-bawah-dashboard"></span> Dashboard</a>
+      <a href="vault.html" data-nav="vault.html"><span class="ikon" id="ikon-bawah-vault"></span> Vault</a>
+      <a href="paylater.html" data-nav="paylater.html"><span class="ikon" id="ikon-bawah-paylater"></span> PayLater</a>
+      <a href="rewards.html" data-nav="rewards.html"><span class="ikon" id="ikon-bawah-rewards"></span> Reward</a>
+      <a href="settings.html" data-nav="settings.html"><span class="ikon" id="ikon-bawah-settings"></span> Pengaturan</a>
+    </div>
+  </nav>
+
+  <script src="js/app.js"></script>
+  <script src="js/paylater.js"></script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pengenalan singkat PausePay — isi data dirimu dalam 3 langkah." />
+  <title>Onboarding — PausePay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="wadah wadah-sempit halaman-tengah">
+    <div class="kepala-onboarding">
+      <div class="merek">
+        <span id="maskot-nav"></span>
+        <p class="nama">PausePay</p>
+      </div>
+      <button id="tombol-lewati" class="tombol tombol-hantu tombol-kecil" type="button">
+        Lewati · pakai data contoh
+      </button>
+    </div>
+
+    <!-- Indikator langkah -->
+    <ol class="indikator-langkah" aria-label="Langkah onboarding">
+      <li id="indikator-0" class="aktif"></li>
+      <li id="indikator-1"></li>
+      <li id="indikator-2"></li>
+    </ol>
+
+    <!-- Langkah 1: nama -->
+    <section id="langkah-nama" class="kartu animasi-naik">
+      <h1>Halo! Siapa nama panggilanmu? 👋</h1>
+      <p class="deskripsi">
+        PausePay nggak akan menghakimi pilihan belanjamu. Kami cuma bantu kasih jeda sebelum bayar.
+      </p>
+      <div class="medan">
+        <label for="nama">Nama panggilan</label>
+        <input id="nama" type="text" placeholder="Misal: Nadia" autofocus />
+      </div>
+      <div class="baris-aksi kanan">
+        <button class="tombol tombol-utama" type="button" id="tombol-nama">
+          Lanjut <span id="ikon-nama"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Langkah 2: penghasilan -->
+    <section id="langkah-penghasilan" class="kartu animasi-naik" hidden>
+      <h1>Penghasilanmu sebesar apa? 💰</h1>
+      <p class="deskripsi">
+        Ini dipakai untuk mengubah harga barang jadi <strong>jam kerja</strong> — biar lebih terasa nilai uangnya.
+      </p>
+
+      <div class="grup-pilih" role="tablist" aria-label="Mode input penghasilan">
+        <button type="button" id="mode-bulanan" class="aktif" role="tab" aria-selected="true">Bulanan</button>
+        <button type="button" id="mode-jam" role="tab" aria-selected="false">Per jam</button>
+      </div>
+
+      <div class="grid grid-2" id="form-bulanan">
+        <div class="medan">
+          <label for="penghasilan-bulanan">Penghasilan / uang saku per bulan (Rp)</label>
+          <input id="penghasilan-bulanan" type="text" inputmode="numeric" placeholder="2750000" />
+        </div>
+        <div class="medan">
+          <label for="jam-kerja">Jam kerja per bulan</label>
+          <input id="jam-kerja" type="text" inputmode="numeric" value="110" placeholder="110" />
+        </div>
+      </div>
+
+      <div class="medan" id="form-jam" hidden>
+        <label for="penghasilan-jam">Penghasilan per jam (Rp)</label>
+        <input id="penghasilan-jam" type="text" inputmode="numeric" placeholder="25000" />
+      </div>
+
+      <p id="ringkasan-penghasilan" class="ringkasan" hidden></p>
+
+      <div class="baris-aksi">
+        <button class="tombol tombol-hantu" type="button" id="tombol-kembali-1">Kembali</button>
+        <button class="tombol tombol-utama" type="button" id="tombol-penghasilan">
+          Lanjut <span id="ikon-penghasilan"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Langkah 3: dompet -->
+    <section id="langkah-dompet" class="kartu animasi-naik" hidden>
+      <h1>Kondisi dompetmu? 👛</h1>
+      <p class="deskripsi">
+        Angka-angka ini dipakai untuk menghitung saldo aman dan sisa limit PayLater. Semua data
+        tersimpan hanya di perangkatmu.
+      </p>
+      <div class="grid grid-2">
+        <div class="medan">
+          <label for="saldo">Saldo sekarang (Rp)</label>
+          <input id="saldo" type="text" inputmode="numeric" placeholder="1850000" />
+          <p class="petunjuk">Di rekening/dompet digital</p>
+        </div>
+        <div class="medan">
+          <label for="disisihkan">Dana wajib disisihkan (Rp)</label>
+          <input id="disisihkan" type="text" inputmode="numeric" placeholder="600000" />
+          <p class="petunjuk">Tabungan, sewa, cicilan tetap</p>
+        </div>
+        <div class="medan">
+          <label for="limit">Total limit PayLater (Rp)</label>
+          <input id="limit" type="text" inputmode="numeric" placeholder="4000000" />
+          <p class="petunjuk">Gabungan semua platform</p>
+        </div>
+      </div>
+      <div class="baris-aksi">
+        <button class="tombol tombol-hantu" type="button" id="tombol-kembali-2">Kembali</button>
+        <button class="tombol tombol-koral" type="button" id="tombol-mulai">Mulai pakai PausePay 🎉</button>
+      </div>
+    </section>
+
+    <p id="peringatan-isi-ulang" class="peringatan" hidden>
+      Kamu sudah punya data tersimpan — mengisi ulang akan menimpanya.
+    </p>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      var data = muatData();
+      var langkah = "nama"; // nama | penghasilan | dompet
+      var mode = "bulanan";
+
+      var el = {
+        maskotNav: document.getElementById("maskot-nav"),
+        tombolLewati: document.getElementById("tombol-lewati"),
+        indikator: [
+          document.getElementById("indikator-0"),
+          document.getElementById("indikator-1"),
+          document.getElementById("indikator-2")
+        ],
+        nama: document.getElementById("langkah-nama"),
+        penghasilan: document.getElementById("langkah-penghasilan"),
+        dompet: document.getElementById("langkah-dompet"),
+        inputNama: document.getElementById("nama"),
+        tombolNama: document.getElementById("tombol-nama"),
+        tombolKembali1: document.getElementById("tombol-kembali-1"),
+        tombolKembali2: document.getElementById("tombol-kembali-2"),
+        tombolPenghasilan: document.getElementById("tombol-penghasilan"),
+        tombolMulai: document.getElementById("tombol-mulai"),
+        modeBulanan: document.getElementById("mode-bulanan"),
+        modeJam: document.getElementById("mode-jam"),
+        formBulanan: document.getElementById("form-bulanan"),
+        formJam: document.getElementById("form-jam"),
+        penghasilanBulanan: document.getElementById("penghasilan-bulanan"),
+        jamKerja: document.getElementById("jam-kerja"),
+        penghasilanJam: document.getElementById("penghasilan-jam"),
+        ringkasanPenghasilan: document.getElementById("ringkasan-penghasilan"),
+        saldo: document.getElementById("saldo"),
+        disisihkan: document.getElementById("disisihkan"),
+        limit: document.getElementById("limit"),
+        peringatan: document.getElementById("peringatan-isi-ulang")
+      };
+
+      el.maskotNav.innerHTML = maskot("senang", 42, "#E8A26D");
+      document.getElementById("ikon-nama").innerHTML = ikon("panah", 18);
+      document.getElementById("ikon-penghasilan").innerHTML = ikon("panah", 18);
+
+      if (data.onboarded) el.peringatan.hidden = false;
+
+      // Hitung penghasilan per jam efektif
+      function penghasilanEfektif() {
+        if (mode === "jam") return angkaDariTeks(el.penghasilanJam.value);
+        var bulanan = angkaDariTeks(el.penghasilanBulanan.value);
+        var jam = angkaDariTeks(el.jamKerja.value);
+        return jam > 0 ? Math.round(bulanan / jam) : 0;
+      }
+
+      function perbaruiRingkasan() {
+        var perJam = penghasilanEfektif();
+        if (perJam > 0) {
+          el.ringkasanPenghasilan.hidden = false;
+          el.ringkasanPenghasilan.innerHTML =
+            '<span id="ikon-ringkas"></span> Jadi penghasilanmu ± Rp' + perJam.toLocaleString("id-ID") + "/jam";
+          var ikonRingkas = document.getElementById("ikon-ringkas");
+          if (ikonRingkas) ikonRingkas.outerHTML = ikon("kilau", 18);
+        } else {
+          el.ringkasanPenghasilan.hidden = true;
+        }
+        el.tombolPenghasilan.disabled = perJam <= 0;
+      }
+
+      function tampilkanLangkah(l) {
+        langkah = l;
+        el.nama.hidden = l !== "nama";
+        el.penghasilan.hidden = l !== "penghasilan";
+        el.dompet.hidden = l !== "dompet";
+        var urut = ["nama", "penghasilan", "dompet"];
+        var idx = urut.indexOf(l);
+        el.indikator.forEach(function (ind, i) {
+          ind.classList.toggle("aktif", i === idx);
+          ind.classList.toggle("lewat", i < idx);
+        });
+      }
+
+      function setMode(m) {
+        mode = m;
+        el.modeBulanan.classList.toggle("aktif", m === "bulanan");
+        el.modeJam.classList.toggle("aktif", m === "jam");
+        el.modeBulanan.setAttribute("aria-selected", m === "bulanan");
+        el.modeJam.setAttribute("aria-selected", m === "jam");
+        el.formBulanan.hidden = m !== "bulanan";
+        el.formJam.hidden = m !== "jam";
+        perbaruiRingkasan();
+      }
+
+      function mulai() {
+        var perJam = penghasilanEfektif();
+        data.nama = el.inputNama.value.trim() || "Kamu";
+        data.penghasilanPerJam = perJam;
+        data.modePenghasilan = mode;
+        data.penghasilanBulanan = mode === "bulanan" ? angkaDariTeks(el.penghasilanBulanan.value) : perJam * angkaDariTeks(el.jamKerja.value);
+        data.jamKerjaPerBulan = angkaDariTeks(el.jamKerja.value);
+        data.saldo = angkaDariTeks(el.saldo.value);
+        data.disisihkan = angkaDariTeks(el.disisihkan.value);
+        data.limitPaylater = angkaDariTeks(el.limit.value);
+        data.onboarded = true;
+        simpanData(data);
+        window.location.href = "dashboard.html";
+      }
+
+      el.tombolNama.addEventListener("click", function () { tampilkanLangkah("penghasilan"); });
+      el.inputNama.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") tampilkanLangkah("penghasilan");
+      });
+
+      el.tombolKembali1.addEventListener("click", function () { tampilkanLangkah("nama"); });
+      el.tombolPenghasilan.addEventListener("click", function () { tampilkanLangkah("dompet"); });
+      el.tombolKembali2.addEventListener("click", function () { tampilkanLangkah("penghasilan"); });
+
+      el.modeBulanan.addEventListener("click", function () { setMode("bulanan"); });
+      el.modeJam.addEventListener("click", function () { setMode("jam"); });
+      [el.penghasilanBulanan, el.jamKerja, el.penghasilanJam].forEach(function (inp) {
+        inp.addEventListener("input", perbaruiRingkasan);
+      });
+
+      el.tombolMulai.addEventListener("click", mulai);
+
+      el.tombolLewati.addEventListener("click", function () {
+        simpanData(dataContoh());
+        window.location.href = "dashboard.html";
+      });
+
+      // State awal
+      tampilkanLangkah("nama");
+      setMode("bulanan");
+    })();
+  </script>
+</body>
+</html>
