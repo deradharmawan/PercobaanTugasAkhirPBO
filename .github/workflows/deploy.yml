@@ -27,6 +27,9 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Bersihkan berkas yang tidak perlu
+        run: rm -rf .git node_modules dist .github
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
